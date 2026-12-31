@@ -1,0 +1,4 @@
+private/
+*.xlsx
+planner-source*.html
+__pycache__/

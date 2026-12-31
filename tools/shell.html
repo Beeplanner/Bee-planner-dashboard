@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>بلانر البكالوريا</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bee Planner">
+<link href="__FONTS__" rel="stylesheet">
+<style id="gate-css">
+#gate{--gbg:#fffcf4;--gcard:#fff;--gsoft:#fff6e2;--gline:#ecdcb8;--gtext:#231a16;--gmuted:#6d6168;--gbrand:#f5b318;--gon:#17131c;--logo:#f5b318;--card:var(--gcard);position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:20px;background:radial-gradient(38rem 24rem at 50% 0,var(--gsoft),transparent),var(--gbg);color:var(--gtext);font:400 16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+#gate *{box-sizing:border-box;margin:0;font-family:inherit}
+#gate [hidden]{display:none!important}
+#gate .box{width:100%;max-width:410px;padding:34px 24px 26px;text-align:center;background:var(--gcard);border:1px solid var(--gline);border-radius:24px;box-shadow:0 30px 60px -40px #0006;animation:gin .6s cubic-bezier(.22,1,.36,1)}
+#gate svg{display:block;width:230px;max-width:80%;height:auto;margin:0 auto 14px}
+#gate h1{font-size:1.55rem;font-weight:700}#gate p{color:var(--gmuted);margin-bottom:20px}
+#gate input{width:100%;height:56px;text-align:center;direction:ltr;font-size:clamp(.95rem,4.6vw,1.15rem);font-weight:700;letter-spacing:.06em;color:inherit;background:var(--gsoft);border:1.5px solid var(--gline);border-radius:14px;outline:0;transition:box-shadow .2s,border-color .2s}
+#gate input:focus{border-color:var(--gbrand);box-shadow:0 0 0 4px color-mix(in srgb,var(--gbrand) 25%,transparent)}
+#gate .err{min-height:28px;padding-top:6px;color:var(--gerr,#b3261e);font-weight:600;font-size:.9rem}
+#gate button{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:14px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--gbrand);color:var(--gon);transition:transform .2s,opacity .2s}
+#gate button:active{transform:scale(.97)}#gate button:disabled{opacity:.65}#gate #install{background:none;color:inherit;border:1.5px solid var(--gline)}
+#gate.wait .box{background:none;border:0;box-shadow:none}#gate.wait .box>:not(svg){display:none}#gate.wait svg{animation:gp 1s ease-in-out infinite alternate}
+#gate.bad .box{animation:gshake .45s}#gate.out{opacity:0;transform:scale(1.04);transition:opacity .4s,transform .4s;pointer-events:none}
+#update{position:fixed;z-index:250;top:calc(12px + env(safe-area-inset-top));left:50%;translate:-50% 0;border:0;border-radius:99px;padding:11px 20px;font:700 .92rem "IBM Plex Sans Arabic",Tahoma,sans-serif;background:#262330;color:#fff;box-shadow:0 14px 30px -12px #0009;white-space:nowrap;cursor:pointer}
+@keyframes gin{from{opacity:0;transform:translateY(16px)}}@keyframes gp{to{transform:scale(1.06);opacity:.7}}@keyframes gshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@media(prefers-reduced-motion:reduce){#gate *{animation:none!important}}
+</style></head><body style="margin:0">
+<div id="app"></div>
+<section id="gate"><div class="box">
+<svg viewBox="0 0 380 150" fill="none" role="img" aria-label="Bee Planner"><g transform="translate(8 4)" stroke="var(--logo)" stroke-linecap="round"><path d="M56 44C49 26 38 15 24 11" stroke-width="5.5"/><path d="M68 42C67 25 64 14 56 7" stroke-width="5"/><path d="M60 71C47 82 40 100 40 116C40 129 51 135 67 132C85 129 100 116 100 101C100 91 91 86 79 86C90 81 96 73 94 66C92 59 81 58 69 64" stroke-width="7.5" stroke-linejoin="round"/><path d="M41 122C31 130 22 133 13 134" stroke-width="5"/><g fill="var(--logo)" stroke="none"><circle cx="22" cy="10" r="6"/><circle cx="55" cy="6" r="5.5"/><path d="M38 56C38 41 56 35 72 41C84 46 88 56 83 65C78 74 62 77 49 72C42 69 38 63 38 56Z"/><path d="M98 83C111 67 129 64 137 70C134 83 119 92 100 91Z"/><path d="M99 97C115 94 131 100 136 112C124 120 108 118 96 107Z"/></g><circle cx="56" cy="55" r="5.5" fill="var(--gcard)" stroke="none"/></g><text x="166" y="88" fill="var(--logo)" style="font-family:Arial,Helvetica,sans-serif" font-size="38" font-weight="900" font-style="italic" letter-spacing="2.5" direction="ltr" text-anchor="start">PLANNER</text></svg>
+<h1>بلانر البكالوريا</h1><p id="gmsg">أدخل كود التفعيل للبدء</p>
+<input id="code" aria-label="كود التفعيل" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+<div class="err" role="alert"></div>
+<button id="go" type="button">تفعيل والدخول</button>
+<button id="install" type="button" hidden>تثبيت التطبيق</button>
+</div></section>
+<button id="update" type="button" hidden>تحديث جديد، اضغط هنا</button>
+<script>
+__BOOT__
+</script></body></html>
